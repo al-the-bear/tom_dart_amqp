@@ -700,14 +700,17 @@ class _ChannelImpl implements Channel {
       return;
     }
 
-    // Multi Ack/Nack; messages up to seqNo
-    for (var pendingSeqNo in _pendingDeliveries.keys) {
+    // Multi Ack/Nack; messages up to seqNo. The keys are copied first: the
+    // loop removes from the map it walks, and each removal is the pending
+    // sequence number the confirmation covers, not the confirmed one.
+    for (var pendingSeqNo in _pendingDeliveries.keys.toList()) {
       if (pendingSeqNo > seqNo) {
-        // only interested in keys up to pendingSeqNo
+        // only interested in keys up to seqNo
         break;
       }
 
-      _PublishNotificationImpl? notification = _pendingDeliveries.remove(seqNo);
+      _PublishNotificationImpl? notification =
+          _pendingDeliveries.remove(pendingSeqNo);
       if (notification != null &&
           _publishNotificationStream.hasListener &&
           !_publishNotificationStream.isClosed) {

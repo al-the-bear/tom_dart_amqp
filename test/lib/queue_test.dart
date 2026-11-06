@@ -357,6 +357,30 @@ main({bool enableLogger = true}) {
       return testCompleter.future;
     });
 
+    test("confirm a burst of published messages, multiple acks included",
+        () async {
+      // A burst makes the broker confirm with multiple = true, which covers
+      // every pending delivery up to its sequence number.
+      const count = 2000;
+      Channel channel = await client.channel();
+      Queue queue = await channel.privateQueue();
+      await channel.confirmPublishedMessages();
+
+      final confirmed = <String>{};
+      final all = Completer<void>();
+      channel.publishNotifier((PublishNotification notification) {
+        expect(notification.published, isTrue);
+        confirmed.add(notification.message as String);
+        if (confirmed.length == count && !all.isCompleted) all.complete();
+      });
+
+      for (var i = 0; i < count; i++) {
+        queue.publish("m$i");
+      }
+      await all.future.timeout(const Duration(seconds: 20));
+      expect(confirmed, hasLength(count));
+    });
+
     test("queue cancel consumer", () async {
       Completer testCompleter = Completer();
 

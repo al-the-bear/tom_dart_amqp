@@ -1,3 +1,15 @@
+# 0.3.1+tom.1
+
+Fork of dart_amqp 0.3.1 (al-the-bear/tom_dart_amqp, branch `tom/0.3.1-fixes`):
+
+* Publisher confirms with `multiple = true` confirm every pending delivery up to
+  the sequence number: the handler walked the live key view while removing from
+  it and removed the confirmed number instead of each pending one, so a burst
+  left earlier publishes unconfirmed (upstream issue #132).
+* The client's error stream carries only `Exception`s: a Dart `Error` raised
+  while handling a frame is wrapped in a `FatalException` that keeps the source
+  error and stack trace (upstream PR #134, issue #133).
+
 # Changelog
 
 ## 0.3.1
