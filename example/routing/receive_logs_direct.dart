@@ -1,5 +1,5 @@
 import "dart:io";
-import "package:dart_amqp/dart_amqp.dart";
+import "package:tom_dart_amqp/tom_dart_amqp.dart";
 
 void main(List<String> args) async {
   if (args.isEmpty || !args.every(["info", "warning", "error"].contains)) {

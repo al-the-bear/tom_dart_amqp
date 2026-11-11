@@ -1,6 +1,8 @@
 # 0.3.1+tom.1
 
-Fork of dart_amqp 0.3.1 (al-the-bear/tom_dart_amqp, branch `tom/0.3.1-fixes`):
+Fork of dart_amqp 0.3.1 (al-the-bear/tom_dart_amqp, branch `tom/0.3.1-fixes`),
+published on pub.dev as `tom_dart_amqp`; its library is
+`package:tom_dart_amqp/tom_dart_amqp.dart`, with the upstream API unchanged:
 
 * Publisher confirms with `multiple = true` confirm every pending delivery up to
   the sequence number: the handler walked the live key view while removing from

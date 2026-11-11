@@ -3,7 +3,7 @@
 Listening to a queue:
 
 ```dart
-import "package:dart_amqp/dart_amqp.dart";
+import "package:tom_dart_amqp/tom_dart_amqp.dart";
 
 void main() async {
   Client client = Client();
@@ -30,7 +30,7 @@ void main() async {
 
 Sending messages via an exchange:
 ```dart
-import "package:dart_amqp/dart_amqp.dart";
+import "package:tom_dart_amqp/tom_dart_amqp.dart";
 
 void main() async {
 

@@ -2,7 +2,7 @@ library dart_amqp.test.queues;
 
 import "dart:async";
 
-import 'package:dart_amqp/dart_amqp.dart';
+import 'package:tom_dart_amqp/tom_dart_amqp.dart';
 import "package:test/test.dart";
 
 import "mocks/mocks.dart" as mock;

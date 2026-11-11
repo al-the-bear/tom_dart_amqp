@@ -1,4 +1,11 @@
-# dart_amqp
+# tom_dart_amqp
+
+> **A fork of [dart_amqp](https://github.com/achilleasa/dart_amqp) 0.3.1**, published as
+> `tom_dart_amqp` for the Tom Framework's RabbitMQ message-bus adapter. It adds two
+> fixes, both offered upstream: publisher confirms with `multiple = true` confirm
+> every pending delivery (issue #132), and the error stream carries only
+> `Exception`s (PR #134). The API is upstream's; import
+> `package:tom_dart_amqp/tom_dart_amqp.dart`. Everything below is upstream's README.
 
 ![Build Status](https://github.com/achilleasa/dart_amqp/actions/workflows/ci.yaml/badge.svg)
 [![Coverage Status](https://coveralls.io/repos/github/achilleasa/dart_amqp/badge.svg?branch=master)](https://coveralls.io/github/achilleasa/dart_amqp?branch=master)
@@ -21,7 +28,7 @@ Things not working yet:
 Listening to a queue:
 
 ```dart
-import "package:dart_amqp/dart_amqp.dart";
+import "package:tom_dart_amqp/tom_dart_amqp.dart";
 
 void main() async {
   Client client = Client();
@@ -48,7 +55,7 @@ void main() async {
 
 Sending messages via an exchange:
 ```dart
-import "package:dart_amqp/dart_amqp.dart";
+import "package:tom_dart_amqp/tom_dart_amqp.dart";
 
 void main() async {
 

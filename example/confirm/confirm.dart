@@ -1,5 +1,5 @@
 import "dart:async";
-import "package:dart_amqp/dart_amqp.dart";
+import "package:tom_dart_amqp/tom_dart_amqp.dart";
 
 void main() async {
   Completer done = Completer();

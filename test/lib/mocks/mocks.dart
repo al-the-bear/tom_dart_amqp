@@ -8,7 +8,7 @@ import "dart:convert";
 import "package:logging/logging.dart";
 import "package:mockito/mockito.dart";
 
-import "package:dart_amqp/src/protocol.dart";
+import "package:tom_dart_amqp/src/protocol.dart";
 
 part "server_mocks.dart";
 part "message_mocks.dart";

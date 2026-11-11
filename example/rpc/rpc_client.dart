@@ -1,6 +1,6 @@
 import "dart:io";
 import "dart:async";
-import "package:dart_amqp/dart_amqp.dart";
+import "package:tom_dart_amqp/tom_dart_amqp.dart";
 
 class FibonacciRpcClient {
   int _nextCorrelationId = 1;

@@ -7,10 +7,10 @@ import "dart:math";
 import "package:test/test.dart";
 import "package:mockito/mockito.dart";
 
-import "package:dart_amqp/src/client.dart";
-import "package:dart_amqp/src/enums.dart";
-import "package:dart_amqp/src/protocol.dart";
-import "package:dart_amqp/src/exceptions.dart";
+import "package:tom_dart_amqp/src/client.dart";
+import "package:tom_dart_amqp/src/enums.dart";
+import "package:tom_dart_amqp/src/protocol.dart";
+import "package:tom_dart_amqp/src/exceptions.dart";
 
 import "mocks/mocks.dart" as mock;
 
