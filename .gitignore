@@ -10,3 +10,6 @@ pubspec.lock
 tool/amqp0-9-1.xml
 .packages
 .dart_tool
+
+# Test run records (testkit, buildkit): never tracked.
+testlog/
